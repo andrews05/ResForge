@@ -11,8 +11,6 @@ import RFSupport
  * If limit is specified the list will only show resources between offset and offset+limit
  * E.g. "Extension scope info 'scop' -27136 +2" will show 'scop' resources between -27136 and -27134
  * If the resource type cannot be determined from the label, it will look for a preceding TNAM element to determine the type
- *
- * Implements RSID, LRID
  */
 class ElementRSID<T: FixedWidthInteger & SignedInteger>: CasedElement, LinkingComboBoxDelegate {
     var tValue: T = 0 {

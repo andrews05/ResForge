@@ -188,7 +188,6 @@ Fnmm|Fill Bytes|$_nmm_ bytes||✓|✓|🟢 🅱️
 Type|Description|Size|ResEdit|Resorcerer|Rezilla|ResForge
 ----|-----------|----|-------|----------|-------|--------
 RSID|Signed Resource ID Integer|2 bytes||✓|✓|🟢
-LRID|Long Resource ID|4 bytes||||🟢
 CHAR|ASCII Character|1 byte|✓|✓|✓|🟢 🅱️
 TNAM|Type Name|4 bytes|✓|✓|✓|🟢 🅱️
 DATE|Macintosh System Date/Time (seconds)|4 bytes||✓|✓|🟢

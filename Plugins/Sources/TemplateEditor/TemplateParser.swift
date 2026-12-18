@@ -222,7 +222,6 @@ public class TemplateParser {
         "CASE": ElementCASE.self,           // single option for preceding element
         "CASR": ElementCASR.self,           // option range for preceding element (ResForge)
         "RSID": ElementRSID<Int16>.self,    // resouce id - type and offset in label
-        "LRID": ElementRSID<Int32>.self,    // long resouce id, for extended format (ResForge)
 
         // key selectors
         "KBYT": ElementKBYT<Int8>.self,     // signed keys
