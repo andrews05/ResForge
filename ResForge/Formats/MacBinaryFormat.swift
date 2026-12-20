@@ -18,20 +18,37 @@ class MacBinaryFormat: ClassicFormat {
     }
 
     // MacBinary II and III are currently supported
-    static func matches(data: Data) -> Bool {
+    static func matches(reader: BinaryDataReader) -> Bool {
+        let signatureOffset = 102
         let versionOffset = 122
         let minimumVersionOffset = 123
+        let signature = UInt32(fourCharString: "mBIN")
         let v2version = 129
         let v3version = 130
+        let data = reader.data
 
+        // Basic checks
         guard data.count >= Self.headerLength,
               data[0] == 0,
               data[74] == 0,
-              data[82] == 0,
-              (data[versionOffset] == v2version || data[versionOffset] == v3version),
-              data[minimumVersionOffset] == v2version
+              data[82] == 0
         else {
             return false
+        }
+
+        // If the version isn't set then the signature must match instead. If it is set it must be either v2 or v3.
+        let version = data[versionOffset]
+        if version == 0 {
+            try! reader.setPosition(signatureOffset)
+            guard try! reader.read() == signature else {
+                return false
+            }
+        } else {
+            guard (version == v2version || version == v3version),
+                  data[minimumVersionOffset] == v2version
+            else {
+                return false
+            }
         }
 
         return true
